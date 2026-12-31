@@ -1,0 +1,6 @@
+export const programs = [
+{id:'prg_full_3',name:'Общая подготовка — 3 дня',goal:'general',level:'beginner',daysPerWeek:3,description:'Сбалансированная программа на всё тело с днями восстановления.',workouts:[{name:'Тренировка A',exerciseIds:['ex_0001','ex_0005','ex_0009','ex_0022']},{name:'Тренировка B',exerciseIds:['ex_0002','ex_0006','ex_0017','ex_0024']},{name:'Тренировка C',exerciseIds:['ex_0014','ex_0007','ex_0012','ex_0046']}]},
+{id:'prg_strength_3',name:'Основы силы — 3 дня',goal:'strength',level:'beginner',daysPerWeek:3,description:'Освоение базовых движений с постепенным освоением техники.',workouts:[{name:'Низ тела',exerciseIds:['ex_0002','ex_0014','ex_0012']},{name:'Верх тела',exerciseIds:['ex_0006','ex_0009','ex_0017']},{name:'Смешанная',exerciseIds:['ex_0001','ex_0005','ex_0022']}]},
+{id:'prg_move',name:'Мобильность и движение',goal:'mobility',level:'beginner',daysPerWeek:3,description:'Мягкая работа над подвижностью и контролем движений.',workouts:[{name:'Мобильность',exerciseIds:['ex_0039','ex_0040','ex_0041','ex_0042','ex_0044']}]},
+{id:'prg_cardio',name:'Базовая выносливость',goal:'endurance',level:'beginner',daysPerWeek:3,description:'Постепенное развитие аэробной выносливости в комфортном темпе.',workouts:[{name:'Кардио',exerciseIds:['ex_0030','ex_0032','ex_0034']}]}
+];

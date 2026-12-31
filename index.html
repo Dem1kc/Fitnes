@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#101513">
+  <meta name="description" content="Fitness Coach — персональный помощник для тренировок дома и в зале.">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="main.css">
+  <title>Fitness Coach</title>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#home" aria-label="Fitness Coach — главная"><span class="brand-mark">F</span><span>FITNESS<span class="brand-light">COACH</span></span></a>
+      <button class="icon-btn" id="installBtn" aria-label="Установить приложение" hidden>＋</button>
+    </header>
+    <main id="app" class="main-content" tabindex="-1"></main>
+    <nav class="bottom-nav" aria-label="Основная навигация">
+      <a href="#home" data-route="home"><span>⌂</span><small>Главная</small></a>
+      <a href="#exercises" data-route="exercises"><span>◈</span><small>Упражнения</small></a>
+      <a href="#programs" data-route="programs"><span>▤</span><small>Программы</small></a>
+      <a href="#progress" data-route="progress"><span>▥</span><small>Прогресс</small></a>
+      <a href="#profile" data-route="profile"><span>◉</span><small>Профиль</small></a>
+    </nav>
+  </div>
+  <div id="modalRoot"></div>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
