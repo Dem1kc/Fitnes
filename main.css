@@ -6,3 +6,13 @@ textarea.field{resize:vertical;min-height:74px}.workout-ex{background:#151e19}.w
 
 /* Six-tab navigation for compact mobile screens */
 .bottom-nav a{min-width:0;flex:1}.bottom-nav small{font-size:9px;white-space:nowrap}@media(max-width:360px){.bottom-nav small{font-size:8px}.bottom-nav a{font-size:18px}}
+
+/* Fitness Coach 4.0 visual layer */
+.favorite-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 12px;margin:0 0 10px;border:1px solid var(--line);border-radius:13px;background:var(--panel)}
+.favorite-toolbar label{font-size:13px;font-weight:650}.favorite-toolbar input{accent-color:var(--green);margin-right:7px}
+.exercise-art{position:relative;overflow:hidden;background:radial-gradient(circle at 70% 20%,#427b56 0,#294b36 35%,#1d3025 76%);border:1px solid #426b4e}
+.exercise-art:before,.exercise-art:after{content:"";position:absolute;border:1px solid #8ce5a9;border-radius:50%;opacity:.22}
+.exercise-art:before{width:38px;height:38px;right:-10px;top:-12px}.exercise-art:after{width:22px;height:22px;left:-7px;bottom:-8px}
+.exercise-art span{font-size:20px;text-shadow:0 2px 12px #9cffb9}
+.stat,.card,.hero{box-shadow:0 10px 28px rgba(0,0,0,.12)}
+.hero{position:relative;overflow:hidden}.hero:after{content:"";position:absolute;width:170px;height:170px;border:1px solid rgba(133,230,164,.16);border-radius:50%;right:-75px;top:-78px;box-shadow:0 0 0 18px rgba(133,230,164,.035),0 0 0 38px rgba(133,230,164,.025);pointer-events:none}
