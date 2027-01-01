@@ -7,12 +7,10 @@ export async function get(store,id){const d=await db();return new Promise((resol
 export async function put(store,value){const d=await db();return new Promise((resolve,reject)=>{const tx=d.transaction(store,'readwrite');tx.objectStore(store).put(value);tx.oncomplete=()=>resolve(value);tx.onerror=()=>reject(tx.error);tx.onabort=()=>reject(tx.error)})}
 export async function remove(store,id){const d=await db();return new Promise((resolve,reject)=>{const tx=d.transaction(store,'readwrite');tx.objectStore(store).delete(id);tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error)})}
 export async function seed(exercises,programs){
-  const existingExercises=await all('exercises');
-  const exerciseIds=new Set(existingExercises.map(x=>x.id));
-  for(const item of exercises){if(!exerciseIds.has(item.id))await put('exercises',item)}
-  const existingPrograms=await all('programs');
-  const programIds=new Set(existingPrograms.map(x=>x.id));
-  for(const item of programs){if(!programIds.has(item.id))await put('programs',{...item,isCustom:false})}
+  // Upsert bundled records so a previously installed broken catalog is repaired.
+  // Custom records use their own IDs and remain untouched.
+  for(const item of exercises) await put('exercises',item);
+  for(const item of programs) await put('programs',{...item,isCustom:false});
 }
 export async function exportAll(){const result={schemaVersion:DB_VERSION,exportedAt:new Date().toISOString(),data:{}};for(const s of STORES)result.data[s]=await all(s);return result}
 export async function importAll(payload){if(!payload?.data||!payload.schemaVersion)throw new Error('Некорректная резервная копия');const d=await db();const names=STORES.filter(s=>Array.isArray(payload.data[s]));if(!names.length)throw new Error('В копии нет поддерживаемых данных');await new Promise((resolve,reject)=>{const tx=d.transaction(names,'readwrite');for(const s of names){const store=tx.objectStore(s);store.clear();payload.data[s].forEach(v=>store.put(v))}tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error);tx.onabort=()=>reject(tx.error)});}
